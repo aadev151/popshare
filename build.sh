@@ -42,6 +42,10 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 codesign --force --sign - --identifier local.popshare "$APP"
 
+# macOS caches icons by the app's date, so update it or System Settings keeps showing the old one.
+touch "$APP"
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" || true
+
 # A rebuilt app counts as a new app to macOS, so clear the old permission and ask again.
 tccutil reset Accessibility local.popshare >/dev/null 2>&1 || true
 open "$APP"

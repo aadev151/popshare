@@ -14,30 +14,32 @@ func draw(_ px: Int) -> Data {
 
     // The standard macOS icon shape: 824 points wide on a 1024 canvas.
     let tile = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 186, yRadius: 186)
-    NSGradient(starting: NSColor(srgbRed: 0.45, green: 0.30, blue: 1.0, alpha: 1),
-               ending: NSColor(srgbRed: 0.10, green: 0.62, blue: 1.0, alpha: 1))!.draw(in: tile, angle: 60)
+    let top = NSColor(srgbRed: 0.25, green: 0.61, blue: 1.0, alpha: 1)
+    let bottom = NSColor(srgbRed: 0.0, green: 0.48, blue: 1.0, alpha: 1)     // Apple's system blue
+    NSGradient(starting: bottom, ending: top)!.draw(in: tile, angle: 90)
 
-    // A box with an arrow popping out of its corner.
-    NSColor.white.setStroke()
-    let box = NSBezierPath()
-    box.move(to: NSPoint(x: 500, y: 690))
-    box.line(to: NSPoint(x: 390, y: 690))
-    box.appendArc(from: NSPoint(x: 270, y: 690), to: NSPoint(x: 270, y: 570), radius: 100)
-    box.appendArc(from: NSPoint(x: 270, y: 270), to: NSPoint(x: 570, y: 270), radius: 100)
-    box.appendArc(from: NSPoint(x: 690, y: 270), to: NSPoint(x: 690, y: 390), radius: 100)
-    box.line(to: NSPoint(x: 690, y: 500))
-    let arrow = NSBezierPath()
-    arrow.move(to: NSPoint(x: 470, y: 470))
-    arrow.line(to: NSPoint(x: 762, y: 762))
-    arrow.move(to: NSPoint(x: 600, y: 770))
-    arrow.line(to: NSPoint(x: 770, y: 770))
-    arrow.line(to: NSPoint(x: 770, y: 600))
-    for path in [box, arrow] {
-        path.lineWidth = 78
-        path.lineCapStyle = .round
-        path.lineJoinStyle = .round
-        path.stroke()
-    }
+    // Same as the menu bar icon: a filled circle with a share arrow cut out of it.
+    NSColor.white.setFill()
+    NSBezierPath(ovalIn: NSRect(x: 212, y: 212, width: 600, height: 600)).fill()
+
+    let glyph = NSBezierPath()
+    glyph.move(to: NSPoint(x: 446, y: 552))          // the open box
+    glyph.line(to: NSPoint(x: 424, y: 552))
+    glyph.appendArc(from: NSPoint(x: 384, y: 552), to: NSPoint(x: 384, y: 512), radius: 40)
+    glyph.appendArc(from: NSPoint(x: 384, y: 352), to: NSPoint(x: 424, y: 352), radius: 40)
+    glyph.appendArc(from: NSPoint(x: 640, y: 352), to: NSPoint(x: 640, y: 392), radius: 40)
+    glyph.appendArc(from: NSPoint(x: 640, y: 552), to: NSPoint(x: 600, y: 552), radius: 40)
+    glyph.line(to: NSPoint(x: 578, y: 552))
+    glyph.move(to: NSPoint(x: 512, y: 456))          // the arrow
+    glyph.line(to: NSPoint(x: 512, y: 700))
+    glyph.move(to: NSPoint(x: 432, y: 624))
+    glyph.line(to: NSPoint(x: 512, y: 704))
+    glyph.line(to: NSPoint(x: 592, y: 624))
+    glyph.lineWidth = 42
+    glyph.lineCapStyle = .round
+    glyph.lineJoinStyle = .round
+    bottom.setStroke()
+    glyph.stroke()
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
 }
